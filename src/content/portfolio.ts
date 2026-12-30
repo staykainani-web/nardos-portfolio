@@ -55,7 +55,7 @@ export const profile = {
   availability: "Looking for an internship",
   location: "Debre Markos, Ethiopia",
   email: "staykainani@gmail.com",
-  /** Path or URL of your photo, e.g. "/profile.jpg" placed in the public folder. null shows the placeholder frame. */
+  /** Path or URL of your photo, e.g. "/profile.jpg" placed in the public folder. null shows no photo. */
   image: null as string | null,
   /** Path to your CV in the public folder, e.g. "/cv.pdf". null hides the button. */
   resumeUrl: null as string | null,
@@ -205,13 +205,4 @@ export const navSections = allSections.filter(
 export function sectionNumber(id: SectionId): string {
   const position = navSections.findIndex((section) => section.id === id);
   return String(position + 1).padStart(2, "0");
-}
-
-export function initials(name: string): string {
-  return name
-    .split(/\s+/)
-    .filter(Boolean)
-    .slice(0, 2)
-    .map((part) => part.charAt(0).toUpperCase())
-    .join("");
 }

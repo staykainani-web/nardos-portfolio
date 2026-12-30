@@ -83,32 +83,32 @@
   --color-sidebar-ring: var(--sidebar-ring);
 }
 
-/* The site is dark only: one palette, near-black with a violet undertone. */
+/* The site is dark only: one palette, deep blue-green black with a mint accent. */
 :root {
   color-scheme: dark;
   --radius: 0.875rem;
-  --background: oklch(0.14 0.012 292);
-  --foreground: oklch(0.965 0.006 292);
-  --surface: oklch(0.165 0.014 292);
-  --card: oklch(0.185 0.017 292);
-  --card-foreground: oklch(0.965 0.006 292);
+  --background: oklch(0.14 0.012 205);
+  --foreground: oklch(0.965 0.006 205);
+  --surface: oklch(0.165 0.014 205);
+  --card: oklch(0.185 0.017 205);
+  --card-foreground: oklch(0.965 0.006 205);
   --popover: var(--card);
   --popover-foreground: var(--card-foreground);
-  --primary: oklch(0.74 0.15 296);
-  --primary-glow: oklch(0.84 0.1 305);
-  --primary-foreground: oklch(0.15 0.03 292);
-  --secondary: oklch(0.225 0.02 292);
-  --secondary-foreground: oklch(0.965 0.006 292);
-  --muted: oklch(0.225 0.02 292);
-  --muted-foreground: oklch(0.74 0.022 292);
-  --accent: oklch(0.28 0.05 296);
-  --accent-foreground: oklch(0.965 0.006 292);
+  --primary: oklch(0.82 0.13 168);
+  --primary-glow: oklch(0.9 0.1 185);
+  --primary-foreground: oklch(0.15 0.03 205);
+  --secondary: oklch(0.225 0.02 205);
+  --secondary-foreground: oklch(0.965 0.006 205);
+  --muted: oklch(0.225 0.02 205);
+  --muted-foreground: oklch(0.74 0.022 205);
+  --accent: oklch(0.28 0.04 185);
+  --accent-foreground: oklch(0.965 0.006 205);
   --destructive: oklch(0.72 0.18 22);
-  --destructive-foreground: oklch(0.15 0.03 292);
+  --destructive-foreground: oklch(0.15 0.03 205);
   --border: oklch(1 0 0 / 9%);
   --input: oklch(1 0 0 / 14%);
-  --ring: oklch(0.74 0.15 296);
-  --chart-1: oklch(0.74 0.15 296);
+  --ring: oklch(0.82 0.13 168);
+  --chart-1: oklch(0.82 0.13 168);
   --chart-2: oklch(0.696 0.17 162.48);
   --chart-3: oklch(0.769 0.188 70.08);
   --chart-4: oklch(0.627 0.265 303.9);
@@ -193,7 +193,7 @@
   color: transparent;
 }
 
-/* Soft purple light behind the top of a page. */
+/* Soft mint light behind the top of a page. */
 @utility bg-aurora {
   background-image:
     radial-gradient(60% 50% at 75% 0%, color-mix(in oklab, var(--primary) 22%, transparent), transparent 70%),

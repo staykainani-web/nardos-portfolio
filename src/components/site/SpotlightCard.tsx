@@ -7,7 +7,7 @@ interface SpotlightCardProps {
   className?: string;
 }
 
-/** Card with a soft purple light that follows the pointer. */
+/** Card with a soft accent light that follows the pointer. */
 export function SpotlightCard({ children, className }: SpotlightCardProps) {
   const onPointerMove = (event: PointerEvent<HTMLDivElement>) => {
     const rect = event.currentTarget.getBoundingClientRect();

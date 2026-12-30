@@ -2,11 +2,12 @@ import { Link } from "@tanstack/react-router";
 import { ArrowDown, ArrowUpRight, FileText, MapPin } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
-import { initials, profile } from "@/content/portfolio";
+import { profile } from "@/content/portfolio";
+import { cn } from "@/lib/utils";
 
 import { SocialLinks } from "./SocialLinks";
 
-function ProfileFrame() {
+function ProfileFrame({ image }: { image: string }) {
   return (
     <div className="relative mx-auto w-full max-w-sm animate-rise [animation-delay:350ms]">
       <div
@@ -14,33 +15,14 @@ function ProfileFrame() {
         className="absolute -inset-10 rounded-full bg-primary/20 blur-3xl motion-safe:animate-float"
       />
       <div className="relative aspect-[4/5] overflow-hidden rounded-[2rem] border border-border bg-card shadow-card">
-        {profile.image ? (
-          <img
-            src={profile.image}
-            alt={`Portrait of ${profile.name}`}
-            width={640}
-            height={800}
-            fetchPriority="high"
-            className="size-full object-cover"
-          />
-        ) : (
-          <div
-            role="img"
-            aria-label={`Profile photo placeholder for ${profile.name}`}
-            className="relative flex size-full flex-col items-center justify-center bg-linear-to-b from-accent/60 via-card to-card"
-          >
-            <div
-              aria-hidden="true"
-              className="absolute inset-0 bg-[radial-gradient(circle_at_50%_30%,color-mix(in_oklab,var(--primary)_28%,transparent),transparent_60%)]"
-            />
-            <span className="relative font-display text-8xl text-foreground italic sm:text-9xl">
-              {initials(profile.name)}
-            </span>
-            <span className="relative mt-6 font-mono text-[11px] uppercase tracking-[0.25em] text-muted-foreground">
-              Profile photo
-            </span>
-          </div>
-        )}
+        <img
+          src={image}
+          alt={`Portrait of ${profile.name}`}
+          width={640}
+          height={800}
+          fetchPriority="high"
+          className="size-full object-cover"
+        />
         <div className="absolute inset-x-4 bottom-4 flex items-center justify-between gap-3 rounded-2xl border border-border bg-background/70 px-4 py-3 backdrop-blur-md">
           <div className="min-w-0">
             <p className="truncate text-sm font-medium text-foreground">{profile.name}</p>
@@ -67,8 +49,13 @@ export function Hero() {
       <div aria-hidden="true" className="absolute inset-0 -z-10 bg-aurora" />
       <div aria-hidden="true" className="absolute inset-0 -z-10 bg-grid" />
 
-      <div className="mx-auto grid w-full max-w-6xl items-center gap-16 px-6 lg:grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)] lg:gap-12 lg:px-8">
-        <div>
+      <div
+        className={cn(
+          "mx-auto grid w-full max-w-6xl items-center gap-16 px-6 lg:gap-12 lg:px-8",
+          profile.image && "lg:grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)]",
+        )}
+      >
+        <div className={profile.image ? undefined : "max-w-3xl"}>
           {profile.availability ? (
             <p className="inline-flex animate-rise items-center gap-2.5 rounded-full border border-border bg-secondary/50 px-4 py-1.5 font-mono text-xs text-muted-foreground">
               <span aria-hidden="true" className="size-1.5 rounded-full bg-primary" />
@@ -124,7 +111,7 @@ export function Hero() {
           </div>
         </div>
 
-        <ProfileFrame />
+        {profile.image ? <ProfileFrame image={profile.image} /> : null}
       </div>
     </section>
   );
