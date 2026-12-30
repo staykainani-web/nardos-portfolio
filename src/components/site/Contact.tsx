@@ -1,6 +1,6 @@
 import { ArrowUpRight, Mail, MapPin } from "lucide-react";
 
-import { profile } from "@/content/portfolio";
+import { profile, sectionNumber } from "@/content/portfolio";
 
 import { ContactForm } from "./ContactForm";
 import { Reveal } from "./Reveal";
@@ -11,7 +11,7 @@ export function Contact() {
   return (
     <Section
       id="contact"
-      index="06"
+      index={sectionNumber("contact")}
       eyebrow="Contact"
       title={
         <>

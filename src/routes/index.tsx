@@ -1,13 +1,22 @@
 import { createFileRoute } from "@tanstack/react-router";
 
 import { About } from "@/components/site/About";
+import { Certifications } from "@/components/site/Certifications";
 import { Contact } from "@/components/site/Contact";
 import { Hero } from "@/components/site/Hero";
 import { Projects } from "@/components/site/Projects";
 import { Accent, Section } from "@/components/site/Section";
 import { Skills } from "@/components/site/Skills";
 import { Timeline } from "@/components/site/Timeline";
-import { education, experience, profile, site, socials } from "@/content/portfolio";
+import {
+  certifications,
+  education,
+  experience,
+  profile,
+  sectionNumber,
+  site,
+  socials,
+} from "@/content/portfolio";
 
 const personJsonLd = {
   "@context": "https://schema.org",
@@ -46,7 +55,7 @@ function Index() {
       {experience.length > 0 ? (
         <Section
           id="experience"
-          index="04"
+          index={sectionNumber("experience")}
           eyebrow="Internship experience"
           title={
             <>
@@ -60,7 +69,7 @@ function Index() {
       ) : null}
       <Section
         id="education"
-        index="05"
+        index={sectionNumber("education")}
         eyebrow="Education"
         title={
           <>
@@ -69,6 +78,7 @@ function Index() {
         }
       >
         <Timeline entries={education} />
+        <Certifications items={certifications} />
       </Section>
       <Contact />
     </>

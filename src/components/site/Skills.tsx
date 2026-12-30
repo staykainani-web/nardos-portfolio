@@ -1,4 +1,4 @@
-import { skillCategories } from "@/content/portfolio";
+import { sectionNumber, skillCategories } from "@/content/portfolio";
 
 import { Reveal } from "./Reveal";
 import { Accent, Section } from "./Section";
@@ -9,7 +9,7 @@ export function Skills() {
   return (
     <Section
       id="skills"
-      index="02"
+      index={sectionNumber("skills")}
       eyebrow="Technical skills"
       title={
         <>
@@ -19,7 +19,7 @@ export function Skills() {
       intro="Technologies and practices I use to design, build and ship software."
       className="bg-surface"
     >
-      <ul className="grid gap-5 sm:grid-cols-2">
+      <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-6 lg:[&>li]:col-span-2 lg:[&>li:nth-child(n+4)]:col-span-3">
         {skillCategories.map((category, index) => (
           <li key={category.title}>
             <Reveal delay={(index % 2) * 100} className="h-full">

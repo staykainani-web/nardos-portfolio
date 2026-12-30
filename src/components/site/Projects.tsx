@@ -1,7 +1,7 @@
 import { Link } from "@tanstack/react-router";
 import { ArrowRight } from "lucide-react";
 
-import { projects } from "@/content/portfolio";
+import { projects, sectionNumber } from "@/content/portfolio";
 
 import { ProjectCard } from "./ProjectCard";
 import { Reveal } from "./Reveal";
@@ -12,7 +12,7 @@ export function Projects() {
   return (
     <Section
       id="projects"
-      index="03"
+      index={sectionNumber("projects")}
       eyebrow="Featured projects"
       title={
         <>

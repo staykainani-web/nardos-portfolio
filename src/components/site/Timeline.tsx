@@ -28,9 +28,11 @@ export function Timeline({ entries }: { entries: TimelineEntry[] }) {
                   {entry.title}
                 </h3>
                 <p className="mt-1 text-base text-muted-foreground">{entry.organisation}</p>
-                <p className="mt-5 leading-relaxed text-pretty text-muted-foreground">
-                  {entry.summary}
-                </p>
+                {entry.summary ? (
+                  <p className="mt-5 leading-relaxed text-pretty text-muted-foreground">
+                    {entry.summary}
+                  </p>
+                ) : null}
                 {entry.highlights.length > 0 ? (
                   <ul className="mt-5 space-y-3">
                     {entry.highlights.map((highlight) => (

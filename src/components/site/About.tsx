@@ -1,4 +1,4 @@
-import { about } from "@/content/portfolio";
+import { about, sectionNumber } from "@/content/portfolio";
 
 import { Reveal } from "./Reveal";
 import { Accent, Section } from "./Section";
@@ -7,7 +7,7 @@ export function About() {
   return (
     <Section
       id="about"
-      index="01"
+      index={sectionNumber("about")}
       eyebrow="About me"
       title={
         <>
