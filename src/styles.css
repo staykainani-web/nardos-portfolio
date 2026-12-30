@@ -34,8 +34,10 @@
 @theme inline {
   --font-sans: "Geist", ui-sans-serif, system-ui, sans-serif;
   --font-mono: "Geist Mono", ui-monospace, SFMono-Regular, monospace;
-  --font-display: "Instrument Serif", ui-serif, Georgia, serif;
+  --font-display: "Fredoka", ui-rounded, system-ui, sans-serif;
   --color-primary-glow: var(--primary-glow);
+  --color-sun: var(--sun);
+  --color-sun-foreground: var(--sun-foreground);
   --color-surface: var(--surface);
   --shadow-glow: var(--shadow-glow);
   --shadow-card: var(--shadow-card);
@@ -83,34 +85,36 @@
   --color-sidebar-ring: var(--sidebar-ring);
 }
 
-/* The site is dark only: one palette, deep blue-green black with a mint accent. */
+/* One light palette: soft lavender, bubbly purple and a sunshine-yellow accent. */
 :root {
-  color-scheme: dark;
-  --radius: 0.875rem;
-  --background: oklch(0.14 0.012 205);
-  --foreground: oklch(0.965 0.006 205);
-  --surface: oklch(0.165 0.014 205);
-  --card: oklch(0.185 0.017 205);
-  --card-foreground: oklch(0.965 0.006 205);
+  color-scheme: light;
+  --radius: 1.25rem;
+  --background: oklch(0.975 0.02 310);
+  --foreground: oklch(0.27 0.08 300);
+  --surface: oklch(0.955 0.035 312);
+  --card: oklch(0.995 0.006 310);
+  --card-foreground: oklch(0.27 0.08 300);
   --popover: var(--card);
   --popover-foreground: var(--card-foreground);
-  --primary: oklch(0.82 0.13 168);
-  --primary-glow: oklch(0.9 0.1 185);
-  --primary-foreground: oklch(0.15 0.03 205);
-  --secondary: oklch(0.225 0.02 205);
-  --secondary-foreground: oklch(0.965 0.006 205);
-  --muted: oklch(0.225 0.02 205);
-  --muted-foreground: oklch(0.74 0.022 205);
-  --accent: oklch(0.28 0.04 185);
-  --accent-foreground: oklch(0.965 0.006 205);
-  --destructive: oklch(0.72 0.18 22);
-  --destructive-foreground: oklch(0.15 0.03 205);
-  --border: oklch(1 0 0 / 9%);
-  --input: oklch(1 0 0 / 14%);
-  --ring: oklch(0.82 0.13 168);
-  --chart-1: oklch(0.82 0.13 168);
-  --chart-2: oklch(0.696 0.17 162.48);
-  --chart-3: oklch(0.769 0.188 70.08);
+  --primary: oklch(0.56 0.2 300);
+  --primary-glow: oklch(0.7 0.18 325);
+  --primary-foreground: oklch(0.99 0.01 310);
+  --sun: oklch(0.89 0.16 92);
+  --sun-foreground: oklch(0.32 0.08 70);
+  --secondary: oklch(0.935 0.04 310);
+  --secondary-foreground: oklch(0.27 0.08 300);
+  --muted: oklch(0.935 0.04 310);
+  --muted-foreground: oklch(0.46 0.07 300);
+  --accent: oklch(0.92 0.06 312);
+  --accent-foreground: oklch(0.27 0.08 300);
+  --destructive: oklch(0.53 0.22 25);
+  --destructive-foreground: oklch(0.99 0.01 310);
+  --border: oklch(0.56 0.2 300 / 16%);
+  --input: oklch(0.56 0.2 300 / 30%);
+  --ring: oklch(0.56 0.2 300);
+  --chart-1: oklch(0.56 0.2 300);
+  --chart-2: oklch(0.89 0.16 92);
+  --chart-3: oklch(0.7 0.18 325);
   --chart-4: oklch(0.627 0.265 303.9);
   --chart-5: oklch(0.645 0.246 16.439);
   --sidebar: var(--card);
@@ -123,9 +127,9 @@
   --sidebar-ring: var(--ring);
 
   --gradient-primary: linear-gradient(135deg, var(--primary), var(--primary-glow));
-  --shadow-glow: 0 0 0 1px color-mix(in oklab, var(--primary) 35%, transparent),
-    0 18px 50px -18px color-mix(in oklab, var(--primary) 55%, transparent);
-  --shadow-card: 0 30px 60px -40px oklch(0 0 0 / 80%);
+  --shadow-glow: 0 0 0 1px color-mix(in oklab, var(--primary) 25%, transparent),
+    0 18px 40px -16px color-mix(in oklab, var(--primary) 60%, transparent);
+  --shadow-card: 0 30px 60px -40px color-mix(in oklab, var(--primary) 55%, transparent);
 }
 
 @keyframes rise {
@@ -193,20 +197,35 @@
   color: transparent;
 }
 
-/* Soft mint light behind the top of a page. */
+/* Sunshine from the top right, lavender haze from the left. */
 @utility bg-aurora {
   background-image:
-    radial-gradient(60% 50% at 75% 0%, color-mix(in oklab, var(--primary) 22%, transparent), transparent 70%),
-    radial-gradient(40% 40% at 10% 10%, color-mix(in oklab, var(--primary-glow) 10%, transparent), transparent 70%);
+    radial-gradient(45% 45% at 88% 4%, color-mix(in oklab, var(--sun) 60%, transparent), transparent 70%),
+    radial-gradient(50% 50% at 5% 10%, color-mix(in oklab, var(--primary-glow) 24%, transparent), transparent 70%);
 }
 
 /* Faint grid that fades out towards the edges. */
 @utility bg-grid {
   background-image:
-    linear-gradient(to right, oklch(1 0 0 / 4%) 1px, transparent 1px),
-    linear-gradient(to bottom, oklch(1 0 0 / 4%) 1px, transparent 1px);
+    linear-gradient(to right, color-mix(in oklab, var(--primary) 7%, transparent) 1px, transparent 1px),
+    linear-gradient(to bottom, color-mix(in oklab, var(--primary) 7%, transparent) 1px, transparent 1px);
   background-size: 56px 56px;
   mask-image: radial-gradient(ellipse 70% 60% at 50% 0%, black 30%, transparent 75%);
+}
+
+/* Glossy soap bubble. Set --bubble to a colour token to tint it. */
+@utility bubble {
+  position: absolute;
+  border-radius: 9999px;
+  background:
+    radial-gradient(circle at 30% 26%, oklch(1 0 0 / 90%) 0%, oklch(1 0 0 / 0%) 26%),
+    radial-gradient(
+      circle at 62% 68%,
+      color-mix(in oklab, var(--bubble, var(--primary)) 55%, transparent),
+      color-mix(in oklab, var(--bubble, var(--primary)) 18%, transparent) 70%
+    );
+  border: 1px solid color-mix(in oklab, var(--bubble, var(--primary)) 35%, transparent);
+  box-shadow: inset -8px -12px 24px color-mix(in oklab, var(--bubble, var(--primary)) 22%, transparent);
 }
 
 /* Card whose border lights up where the pointer is (set --mx / --my from JS). */

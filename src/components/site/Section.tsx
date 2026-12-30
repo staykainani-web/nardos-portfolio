@@ -44,7 +44,7 @@ export function Section({ id, index, eyebrow, title, intro, children, className 
   );
 }
 
-/** Serif italic accent for a word or two inside a heading. */
+/** Rounded gradient accent for a word or two inside a heading. */
 export function Accent({ children }: { children: ReactNode }) {
-  return <em className="text-gradient pr-1 font-display font-normal italic">{children}</em>;
+  return <em className="text-gradient font-display font-semibold not-italic">{children}</em>;
 }
