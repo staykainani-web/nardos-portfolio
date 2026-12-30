@@ -33,7 +33,7 @@ function ProfileFrame() {
               aria-hidden="true"
               className="absolute inset-0 bg-[radial-gradient(circle_at_50%_30%,color-mix(in_oklab,var(--primary)_28%,transparent),transparent_60%)]"
             />
-            <span className="text-gradient relative font-display text-8xl italic sm:text-9xl">
+            <span className="relative font-display text-8xl text-foreground italic sm:text-9xl">
               {initials(profile.name)}
             </span>
             <span className="relative mt-6 font-mono text-[11px] uppercase tracking-[0.25em] text-muted-foreground">
