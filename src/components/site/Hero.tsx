@@ -70,7 +70,6 @@ function Bubbles() {
 }
 
 export function Hero() {
-  const [firstName, ...rest] = profile.name.split(" ");
   return (
     <section
       id="top"
@@ -109,8 +108,7 @@ export function Hero() {
             id="hero-heading"
             className="mt-7 animate-rise text-5xl font-medium tracking-tight text-balance text-foreground [animation-delay:80ms] sm:text-6xl lg:text-7xl"
           >
-            {firstName}{" "}
-            <em className="text-gradient font-display font-semibold not-italic">{rest.join(" ")}</em>
+            {profile.name}
           </h1>
 
           <p className="mt-5 animate-rise font-mono text-sm uppercase tracking-[0.2em] text-primary [animation-delay:160ms]">

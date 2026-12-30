@@ -85,14 +85,14 @@
   --color-sidebar-ring: var(--sidebar-ring);
 }
 
-/* One light palette: soft lavender, bubbly purple and a sunshine-yellow accent. */
+/* One light palette: bluish-pink pastel background, bubbly purple and a sunshine-yellow accent. */
 :root {
   color-scheme: light;
   --radius: 1.25rem;
-  --background: oklch(0.975 0.02 310);
+  --background: oklch(0.935 0.04 312);
   --foreground: oklch(0.27 0.08 300);
-  --surface: oklch(0.955 0.035 312);
-  --card: oklch(0.995 0.006 310);
+  --surface: oklch(0.905 0.05 300);
+  --card: oklch(0.972 0.022 315);
   --card-foreground: oklch(0.27 0.08 300);
   --popover: var(--card);
   --popover-foreground: var(--card-foreground);
@@ -101,11 +101,12 @@
   --primary-foreground: oklch(0.99 0.01 310);
   --sun: oklch(0.89 0.16 92);
   --sun-foreground: oklch(0.32 0.08 70);
-  --secondary: oklch(0.935 0.04 310);
+  --sky: oklch(0.82 0.09 255);
+  --secondary: oklch(0.895 0.05 300);
   --secondary-foreground: oklch(0.27 0.08 300);
-  --muted: oklch(0.935 0.04 310);
-  --muted-foreground: oklch(0.46 0.07 300);
-  --accent: oklch(0.92 0.06 312);
+  --muted: oklch(0.895 0.05 300);
+  --muted-foreground: oklch(0.42 0.08 300);
+  --accent: oklch(0.875 0.065 305);
   --accent-foreground: oklch(0.27 0.08 300);
   --destructive: oklch(0.53 0.22 25);
   --destructive-foreground: oklch(0.99 0.01 310);
@@ -197,11 +198,12 @@
   color: transparent;
 }
 
-/* Sunshine from the top right, lavender haze from the left. */
+/* Sunshine from the top right, pink haze from the left, soft blue in the middle. */
 @utility bg-aurora {
   background-image:
     radial-gradient(45% 45% at 88% 4%, color-mix(in oklab, var(--sun) 60%, transparent), transparent 70%),
-    radial-gradient(50% 50% at 5% 10%, color-mix(in oklab, var(--primary-glow) 24%, transparent), transparent 70%);
+    radial-gradient(50% 50% at 5% 10%, color-mix(in oklab, var(--primary-glow) 24%, transparent), transparent 70%),
+    radial-gradient(55% 40% at 42% 56%, color-mix(in oklab, var(--sky) 38%, transparent), transparent 72%);
 }
 
 /* Faint grid that fades out towards the edges. */
